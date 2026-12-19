@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FAF8F4;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F2EEE6;
+  --ink: #111110;
+  --ink-muted: #5F5C55;
+  --border-hairline: #E6E1D8;
+  --accent-lime: #D4FF3F;
+  --accent-lime-ink: #111110;
+  --accent-coral: #FF5E5B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 16, 0.16);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 17, 16, 0.28);
+}
+
+/* Profile theme animations */
+@keyframes linkrr-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes linkrr-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes linkrr-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  70% {
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes linkrr-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes linkrr-pulse-ring {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.022); }
+}
+
+@keyframes linkrr-bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes linkrr-wiggle {
+  0%, 92%, 100% { transform: rotate(0deg); }
+  94% { transform: rotate(-1.4deg); }
+  96% { transform: rotate(1.4deg); }
+  98% { transform: rotate(-1deg); }
+}
+
+@keyframes linkrr-shimmer {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(260%) skewX(-18deg); }
+}
+
+@keyframes linkrr-float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-22px) translateX(10px);
+    opacity: 0.7;
+  }
+}
+
+@keyframes linkrr-glow-pulse {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.08);
+  }
+}
+
+.linkrr-animated-gradient {
+  background-size: 260% 260% !important;
+  animation: linkrr-gradient-shift 12s ease infinite;
+}
+
+.linkrr-entry-fade {
+  animation: linkrr-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.linkrr-entry-pop {
+  animation: linkrr-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.linkrr-entry-slide {
+  animation: linkrr-slide-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.linkrr-anim-pulse {
+  animation: linkrr-pulse-ring 2.6s ease-in-out infinite;
+}
+
+.linkrr-anim-bounce {
+  animation: linkrr-bounce-soft 2.4s ease-in-out infinite;
+}
+
+.linkrr-anim-wiggle {
+  animation: linkrr-wiggle 3.8s ease-in-out infinite;
+}
+
+.linkrr-anim-glow {
+  animation: linkrr-glow-pulse 2.2s ease-in-out infinite;
+}
+
+.linkrr-shimmer-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  animation: linkrr-shimmer 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Noise grain texture */
+.linkrr-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Button hover effects */
+.linkrr-link-btn {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.linkrr-hover-lift:hover {
+  transform: translateY(-3px);
+}
+.linkrr-hover-scale:hover {
+  transform: scale(1.022);
+}
+.linkrr-hover-slide:hover {
+  transform: translateX(5px);
+}
+.linkrr-hover-glow:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 26px var(--linkrr-glow-color, rgba(212, 255, 63, 0.45)) !important;
+}
+.linkrr-hover-invert:hover {
+  filter: invert(1);
+}
+
+/* Hexagon avatar mask */
+.linkrr-avatar-hexagon {
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+}
+.linkrr-avatar-arch {
+  border-radius: 999px 999px 22px 22px;
+}
+
+/* Subtle range input styling */
+input[type="range"] {
+  accent-color: #111110;
+}
